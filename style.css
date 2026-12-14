@@ -90,18 +90,11 @@ p{margin:0 0 1em}
 @media(min-width:2200px){html{zoom:1.25}}
 @media(min-width:3000px){html{zoom:1.6}}
 /* modo de alto contraste do sistema */
-@media(forced-colors:active){.panel,.btn,.chip,.avatar-big,.lights i{border-color:CanvasText}.chip.main,.btn.primary,.steps .now{forced-color-adjust:none}}
+@media(forced-colors:active){.panel,.btn,.chip,.avatar-big{border-color:CanvasText}.chip.main,.btn.primary,.steps .now{forced-color-adjust:none}}
 
-/* ===== Hero: janela de terminal em painel de quadrinho ===== */
+/* ===== Hero: painel de quadrinho com foto ===== */
 .hero{padding:clamp(32px,5vw,72px) 0 clamp(48px,7vw,88px)}
 .window{overflow:hidden}
-.window .bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 16px;border-bottom:var(--line);font:600 14px var(--mono);color:var(--muted)}
-.window .bar>span:last-child{grid-column:2;text-align:center}
-.lights{display:flex;gap:7px}
-.lights i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink)}
-.lights i:nth-child(1){background:var(--ink)}
-.lights i:nth-child(2){background:var(--purple)}
-.lights i:nth-child(3){background:var(--blue)}
 .screen{padding:clamp(20px,4vw,44px)}
 .whoami{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .avatar-big{width:clamp(150px,19vw,230px);aspect-ratio:1;border-radius:50%;border:var(--line);box-shadow:6px 6px 0 var(--ink);display:grid;place-items:center;overflow:hidden;
@@ -119,8 +112,6 @@ p{margin:0 0 1em}
   .whoami{grid-template-columns:minmax(0,1fr)}
   .avatar-big{width:132px}
   .hero .role{grid-template-columns:minmax(0,1fr)}
-  .window .bar{grid-template-columns:auto 1fr}
-  .window .bar>span:last-child{text-align:right}
 }
 
 /* ===== Ficha ===== */
