@@ -12,7 +12,8 @@
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth}
+main > section,main > header{scroll-margin-top:64px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}

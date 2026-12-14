@@ -41,13 +41,39 @@ menuBtn.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', open);
 });
 menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+// Sublinhado do menu acompanha a seção visível (calculado pela rolagem)
 const navLinks = $$('#menu a');
-const secObserver = new IntersectionObserver(entries => {
-  for (const en of entries) if (en.isIntersecting) {
-    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  }
-}, { rootMargin: '-45% 0px -50% 0px' });
-$$('main > header, main > section').forEach(s => secObserver.observe(s));
+const secs = $$('main > header, main > section');
+const nav = $('.nav');
+let locked = null, lockTimer;
+function mark(id){ navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }
+function currentSection(){
+  const doc = document.documentElement;
+  if (scrollY + innerHeight >= doc.scrollHeight - 4) return secs[secs.length - 1].id; // fim da página
+  const line = scrollY + nav.offsetHeight + innerHeight * .3;
+  let id = secs[0].id;
+  for (const s of secs) if (s.getBoundingClientRect().top + scrollY <= line) id = s.id;
+  return id;
+}
+let ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { ticking = false; if (!locked) mark(currentSection()); });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (document.getElementById(id)) mark(id); });
+// ao clicar no menu, marca na hora e segura a marca até a rolagem suave terminar
+menu.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  locked = a.getAttribute('href').slice(1);
+  mark(locked);
+  clearTimeout(lockTimer);
+  lockTimer = setTimeout(() => { locked = null; }, 900);
+});
+mark(location.hash && document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : currentSection());
 
 /* ========== Abertura curta (uma vez por sessão) ========== */
 function intro(){
