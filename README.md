@@ -4,7 +4,7 @@ Portfólio de **Alexandre Rodrigues Costa**: desenvolvedor de jogos, concept art
 
 Site estático (HTML, CSS e JavaScript puros, sem build):
 
-- Visual de **quadrinho minimalista**: papel branco, traço preto, painéis e balão de fala.
+- Visual **neobrutalista elegante com cara de quadrinho**: papel quase branco (#FAFAF8), nanquim (#151515), cinzas #DBDBD8 / #777775 e o roxo da baleia como destaque; tipografia Geist fina e grande; linhas de grade visíveis; painéis com borda preta, sombra chapada e legendas em caixa.
 - **Abertura curta** na primeira visita da sessão (pode ser pulada).
 - **Habilidades**, **trajetória** (linha do tempo com datas, navegável com ↑ ↓), **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.
