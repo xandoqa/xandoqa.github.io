@@ -7,7 +7,7 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 - Visual de **quadrinho minimalista**: papel branco, traço preto, painéis e balão de fala.
 - **Abertura curta** na primeira visita da sessão (pode ser pulada).
 - **Habilidades**, **trajetória**, **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
-- **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia`…
+- **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia` (ou `baleia direita|esquerda|cima|baixo`)…
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.
 - Código Konami chama a baleia. 🐋
 - **Responsivo e acessível**: testado de 320px (celular pequeno) a 3840px (4K), em pé e deitado; navegação por teclado, foco visível, textos alternativos, respeito a "reduzir movimento" e ao modo de alto contraste.

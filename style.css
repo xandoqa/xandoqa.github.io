@@ -217,5 +217,6 @@ body.menu-open #consoleBtn{display:none}
 #console form label{font-weight:800}
 #cmd{flex:1;background:none;border:0;font:16px ui-monospace,Menlo,monospace;min-height:40px;outline:none}
 
-.flyby{position:fixed;z-index:85;top:30%;left:-260px;width:240px;pointer-events:none;animation:fly 4.5s linear forwards}
-@keyframes fly{50%{transform:translate(60vw,-60px) rotate(-4deg)}100%{transform:translate(calc(100vw + 300px),20px)}}
+.flyby{position:fixed;left:0;top:0;z-index:85;pointer-events:none;will-change:transform}
+.flyby .orient svg{display:block;width:100%;animation:swim .6s ease-in-out infinite alternate}
+@keyframes swim{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}

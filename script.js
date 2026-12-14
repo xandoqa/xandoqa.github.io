@@ -195,7 +195,8 @@ bluebell      o jogo em desenvolvimento
 skills        principais ferramentas
 contato       meus contatos
 lang pt|en    muda o idioma
-baleia        chama a baleia
+baleia [dir]  chama a baleia (esquerda, direita,
+              cima, baixo ou aleatória)
 clear         limpa o console
 exit          fecha o console`,
 `help          list commands
@@ -206,7 +207,8 @@ bluebell      the game in development
 skills        main tools
 contact       my contacts
 lang pt|en    switch language
-whale         call the whale
+whale [dir]   call the whale (left, right,
+              up, down or random)
 clear         clear the console
 exit          close the console`)); },
   sobre(){ print(t('Alexandre Rodrigues Costa · Brasília\nEngenheiro de software full-stack (TypeScript, Python, Java)\nDesenvolvedor de jogos em Godot/C#\nDesigner gráfico e concept artist\nDados: Pandas, SQL, Power BI', 'Alexandre Rodrigues Costa · Brasília\nFull-stack software engineer (TypeScript, Python, Java)\nGame developer in Godot/C#\nGraphic designer & concept artist\nData: Pandas, SQL, Power BI')); },
@@ -215,7 +217,10 @@ exit          close the console`)); },
   contato(){ print(`email    ${MAIL}\ngithub   github.com/xandoqa\nlinkedin in/alexandre-rodrigues-665a07273\nartstat. artstation.com/xande_rodrigui`); },
   ir(arg){ const id = sections[(arg || '').toLowerCase()]; if (id) { print(t('Indo para ', 'Going to ') + id + '…', 'ok'); go(id); } else print(t('Seção desconhecida. Tente: ir jogos', 'Unknown section. Try: goto games')); },
   lang(arg){ if (arg === 'pt' || arg === 'en') { lang = arg; store.set('lang', lang); applyLang(); print(t('Idioma: português', 'Language: English'), 'ok'); } else print('lang pt | lang en'); },
-  baleia(){ whaleFly(); print(t('Lá vai ela!', 'There she goes!'), 'ok'); },
+  baleia(arg){
+    const d = whaleFly((arg || '').toLowerCase());
+    print(t(`Lá vai ela para ${d === 'cima' ? 'cima' : d === 'baixo' ? 'baixo' : 'a ' + d}!`, `There she goes, ${FLY[d].en}!`), 'ok');
+  },
   clear(){ log.innerHTML = ''; },
   exit(){ closeCon(); },
   sudo(arg){ if (/contrat|hire/i.test(arg || '')) { print(t('Permissão concedida. Abrindo contato…', 'Permission granted. Opening contact…'), 'ok'); go('contato'); } else print(t('sudo: permissão negada', 'sudo: permission denied')); }
@@ -236,13 +241,44 @@ addEventListener('keydown', e => {
 });
 
 /* ========== Baleia voadora (console ou código Konami) ========== */
-function whaleFly(){
-  if (reduced) return;
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  s.setAttribute('class', 'flyby'); s.setAttribute('viewBox', '0 0 200 130'); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = '<use href="#whale"/>';
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 4700);
+// O desenho da baleia olha para a ESQUERDA (cabeça em x menor).
+// Para cada direção, a orientação gira/espelha o desenho para a cabeça apontar para onde ela vai.
+const FLY = {
+  direita:  { orient: 'scaleX(-1)',    en: 'right' },
+  esquerda: { orient: 'none',          en: 'left'  },
+  cima:     { orient: 'rotate(90deg)', en: 'up'    },
+  baixo:    { orient: 'rotate(-90deg)',en: 'down'  }
+};
+const flyAlias = { right:'direita', left:'esquerda', up:'cima', down:'baixo', d:'direita', e:'esquerda', c:'cima', b:'baixo' };
+let lastDir = null;
+function whaleFly(dir){
+  dir = flyAlias[dir] || dir;
+  if (!FLY[dir]) { const opts = Object.keys(FLY).filter(d => d !== lastDir); dir = opts[Math.floor(Math.random() * opts.length)]; }
+  lastDir = dir;
+  if (reduced) return dir;
+  const W = innerWidth, H = innerHeight, size = Math.min(220, W * .45), m = size + 40;
+  const wrap = document.createElement('div');
+  wrap.className = 'flyby';
+  wrap.style.width = size + 'px';
+  wrap.innerHTML = `<div class="orient" style="transform:${FLY[dir].orient}"><svg viewBox="0 0 200 130"><use href="#whale"/></svg></div>`;
+  document.body.appendChild(wrap);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // ponto inicial e final + leve ondulação perpendicular ao trajeto
+  let from, to, wave;
+  if (dir === 'direita')  { const y = rnd(.15, .7) * H; from = [-m, y]; to = [W + m, y]; wave = [0, 1]; }
+  if (dir === 'esquerda') { const y = rnd(.15, .7) * H; from = [W + m, y]; to = [-m, y]; wave = [0, 1]; }
+  if (dir === 'cima')     { const x = rnd(.15, .75) * W; from = [x, H + m]; to = [x, -m]; wave = [1, 0]; }
+  if (dir === 'baixo')    { const x = rnd(.15, .75) * W; from = [x, -m]; to = [x, H + m]; wave = [1, 0]; }
+  const frames = [];
+  for (let i = 0; i <= 8; i++) {
+    const k = i / 8, off = Math.sin(k * Math.PI * 2) * 26;
+    const x = from[0] + (to[0] - from[0]) * k + wave[0] * off - size / 2;
+    const y = from[1] + (to[1] - from[1]) * k + wave[1] * off - size * .325;
+    frames.push({ transform: `translate(${x}px, ${y}px)` });
+  }
+  const dur = (dir === 'cima' || dir === 'baixo') ? 3200 : 4200;
+  wrap.animate(frames, { duration: dur, easing: 'linear', fill: 'forwards' }).onfinish = () => wrap.remove();
+  return dir;
 }
 const konami = ['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
 let kpos = 0;
