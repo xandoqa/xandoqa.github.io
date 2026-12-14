@@ -72,11 +72,11 @@ function intro(){
 }
 
 /* ========== Sprites do Joshua ========== */
-const walkers = [{ el: $('.walk'), row: 1 }, { el: $('#spriteView'), row: 0 }];
+const walkers = [{ el: $('#spriteView'), row: 0 }];
 let frame = 0;
 const paint = () => walkers.forEach(w => { w.el.style.backgroundPosition = `${frame * 25}% ${w.row * 50}%`; });
 for (const b of $$('#spriteSeg button')) b.addEventListener('click', () => {
-  walkers[1].row = +b.dataset.row;
+  walkers[0].row = +b.dataset.row;
   $$('#spriteSeg button').forEach(x => x.setAttribute('aria-pressed', x === b));
   paint();
 });

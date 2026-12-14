@@ -6,7 +6,6 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 
 - Visual de **quadrinho minimalista**: papel branco, traço preto, painéis e balão de fala.
 - **Abertura curta** na primeira visita da sessão (pode ser pulada).
-- **Página de quadrinho** no topo: capa de BlueBell, o Joshua andando (sprites reais do jogo) e a baleia.
 - **Habilidades**, **trajetória**, **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
 - **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia`…
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.

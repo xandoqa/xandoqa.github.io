@@ -77,11 +77,9 @@ p{margin:0 0 1em}
 
 /* ===== Hero ===== */
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .status{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:20px}
 .status i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
-.hero h1{font-size:clamp(46px,6.5vw,78px);line-height:.98;letter-spacing:-.01em}
+.hero h1{max-width:14ch;font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.01em}
 .hero .role{font-size:clamp(19px,2vw,22px);font-weight:800;margin:16px 0 26px}
 .bubble{position:relative;border:var(--line);border-radius:22px;padding:18px 22px;max-width:56ch;color:var(--muted);background:var(--paper)}
 .bubble p{margin:0}
@@ -89,16 +87,6 @@ p{margin:0 0 1em}
 .bubble::before{left:47px;bottom:-15px;border-top-color:var(--paper);z-index:1;border-right-width:13px;border-top-width:9px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 
-.page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1/1.02}
-.page .panel{overflow:hidden;position:relative}
-.page .p1{grid-row:span 2}
-.page .p1 img{width:100%;height:100%;object-fit:cover;object-position:88% 0}
-.page .p2{background:var(--blue);display:grid;place-items:center}
-.page .p3{display:grid;place-items:center;background-color:var(--paper);background-image:radial-gradient(#cfcfcf 1.2px,transparent 1.4px);background-size:10px 10px}
-.page .p3 svg{width:78%;animation:float 4s ease-in-out infinite}
-.cap{position:absolute;left:8px;top:8px;background:var(--paper);border:2px solid var(--ink);padding:2px 8px;font:700 13px var(--body);z-index:2}
-.walk{width:42%;aspect-ratio:207/264;background:url(assets/bluebell/joshua-sheet.webp) 0 0/500% 300% no-repeat}
-@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
 
 /* ===== Ficha ===== */
 .sheet{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:28px;align-items:start}
