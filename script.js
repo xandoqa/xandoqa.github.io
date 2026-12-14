@@ -113,6 +113,23 @@ function intro(){
   setTimeout(close, 2200);
 }
 
+/* ========== Linha do tempo: navegação com ↑ ↓ ========== */
+const tItems = $$('#timeline .t-item');
+function focusItem(i){
+  i = Math.max(0, Math.min(tItems.length - 1, i));
+  tItems.forEach((el, k) => { el.tabIndex = k === i ? 0 : -1; el.classList.toggle('sel', k === i); });
+  tItems[i].focus();
+  tItems[i].scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+}
+$('#timeline').addEventListener('keydown', e => {
+  const i = tItems.indexOf(e.target);
+  if (i < 0) return;
+  const k = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tItems.length - 1 }[e.key];
+  if (k !== undefined) { e.preventDefault(); focusItem(k); }
+});
+$('#timeline').addEventListener('click', e => { const it = e.target.closest('.t-item'); if (it && !e.target.closest('a')) focusItem(tItems.indexOf(it)); });
+$('#timeline').addEventListener('focusout', e => { if (!$('#timeline').contains(e.relatedTarget)) tItems.forEach(el => el.classList.remove('sel')); });
+
 /* ========== Sprites do Joshua ========== */
 const walkers = [{ el: $('#spriteView'), row: 0 }];
 let frame = 0;

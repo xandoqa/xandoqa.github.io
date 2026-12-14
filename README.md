@@ -6,7 +6,7 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 
 - Visual de **quadrinho minimalista**: papel branco, traço preto, painéis e balão de fala.
 - **Abertura curta** na primeira visita da sessão (pode ser pulada).
-- **Habilidades**, **trajetória**, **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
+- **Habilidades**, **trajetória** (linha do tempo com datas, navegável com ↑ ↓), **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
 - **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia` (ou `baleia direita|esquerda|cima|baixo`)…
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.
 - Código Konami chama a baleia. 🐋
@@ -33,7 +33,7 @@ Ao mudar `style.css` ou `script.js`, aumente o `?v=` nos links do `index.html` p
 ## Como editar
 
 - **Novo projeto**: copie um `<article class="panel level">` em `#projetos`.
-- **Nova missão**: copie um `<li class="quest">` em `#trajetoria` (`class="panel quest active"` para “em andamento”).
+- **Novo item na trajetória**: copie um `<li class="t-item">` em `#timeline` (use `class="t-item now"` e a etiqueta `Atual` para o que está em andamento).
 - **Nova arte**: coloque a imagem em `assets/art/` e adicione um item no array `art` em `script.js`.
 
 ## Rodar localmente

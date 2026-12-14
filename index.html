@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Shantell+Sans:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.7.4">
+<link rel="stylesheet" href="style.css?v=2.8.0">
 </head>
 <body>
 <a class="skip" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -135,16 +135,58 @@
   <div class="wrap">
     <div class="head">
       <h2 data-en="Journey">Trajetória</h2>
-      <p class="lead" data-en="What I'm working on now comes first.">O que está em andamento vem primeiro.</p>
+      <p class="lead"><span data-en="From most recent to oldest.">Do mais recente ao mais antigo.</span> <span class="kb-hint" data-en="Tip: select an item and use &lt;kbd&gt;↑&lt;/kbd&gt; &lt;kbd&gt;↓&lt;/kbd&gt; to move.">Dica: selecione um item e use <kbd>↑</kbd> <kbd>↓</kbd> para navegar.</span></p>
     </div>
-    <ol class="quests">
-      <li class="panel quest active"><div><h3>BlueBell – Between the Two Worlds</h3><div class="where">Tirelli &amp; Xande Comics · Godot + C#</div><p data-en="My first complete game: GDD written in Nov 2026 and programming started in Dec 2026, with watercolor 2D characters in a 3D world.">Meu primeiro jogo completo: GDD escrito em nov/2026 e programação iniciada em dez/2026, com personagens 2D em aquarela num cenário 3D.</p></div><span class="tag" data-en="In progress">Em andamento</span></li>
-      <li class="panel quest active"><div><h3 data-en="Internship · Urbanizadora Paranoazinho">Estágio · Urbanizadora Paranoazinho</h3><div class="where" data-en="IT, engineering and data">TI, engenharia e dados</div><p data-en="IT technician, support for civil engineering on surveying calculations, and past work in data analysis and QA.">Técnico de TI, apoio à engenharia civil nos cálculos de topografia e passagens por análise de dados e QA.</p></div><span class="tag" data-en="In progress">Em andamento</span></li>
-      <li class="panel quest"><div><h3 data-en="B.Sc. in Software Engineering">Bacharelado em Engenharia de Software</h3><div class="where">UCB · Universidade Católica de Brasília</div><p data-en="Software development from back end to front end, with team projects such as Livrin and CarroEmDia.">Desenvolvimento de software do back-end ao front-end, com projetos em equipe como Livrin e CarroEmDia.</p></div><span class="tag" data-en="Completed">Concluída</span></li>
-      <li class="panel quest"><div><h3>BlueBell: Fantastic Whale</h3><div class="where" data-en="Original comic · GlobalComix">Quadrinho autoral · GlobalComix</div><p data-en="Writing and art for the comic that started the game's universe.">Roteiro e arte do quadrinho que deu origem ao universo do jogo.</p></div><span class="tag" data-en="Published">Publicado</span></li>
-      <li class="panel quest"><div><h3 data-en="Creative freelance">Freelance criativo</h3><div class="where" data-en="Design, concept art, illustration and animation">Design, concept art, ilustração e animação</div><p data-en="Graphic design, concept art, digital illustration and 2D/3D animation for clients.">Design gráfico, concept art, ilustração digital e animação 2D/3D para clientes.</p></div><span class="tag">Freelance</span></li>
-      <li class="panel quest"><div><h3 data-en="Graphic Design degree">Formação em Design Gráfico</h3><div class="where" data-en="Where it all started">Onde tudo começou</div><p data-en="Visual identity, typography and layout, which I now bring to games and interfaces.">Identidade visual, tipografia e layout, que hoje levo para jogos e interfaces.</p></div><span class="tag" data-en="Completed">Concluída</span></li>
+    <ol class="timeline" id="timeline" aria-label="Linha do tempo" data-en-aria="Timeline">
+      <li class="t-item now" tabindex="0">
+        <div class="t-head"><span class="t-date" data-en="Nov 2026 — present">nov/2026 — hoje</span><span class="tg live" data-en="Current">Atual</span><span class="tg" data-en="Project">Projeto</span></div>
+        <h3 data-en="BlueBell – Between the Two Worlds">BlueBell – Between the Two Worlds</h3>
+        <div class="where" data-en="Tirelli &amp;amp; Xande Comics · Godot + C#">Tirelli &amp; Xande Comics · Godot + C#</div>
+        <p data-en="My first complete game: GDD written in Nov 2026 and programming started in Dec 2026, with watercolor 2D characters in a 3D world. &lt;a href=&quot;#jogos&quot;&gt;See the game&lt;/a&gt;">Meu primeiro jogo completo: GDD escrito em nov/2026 e programação iniciada em dez/2026, com personagens 2D em aquarela num cenário 3D. <a href="#jogos">Ver o jogo</a></p>
+      </li>
+      <li class="t-item now" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Apr 2026 — present">abr/2026 — hoje</span><span class="tg live" data-en="Current">Atual</span><span class="tg" data-en="Internship">Estágio</span></div>
+        <h3 data-en="Software engineering intern">Estagiário de engenharia de software</h3>
+        <div class="where" data-en="Urbanizadora Paranoazinho · Brasília">Urbanizadora Paranoazinho · Brasília</div>
+        <p data-en="IT support, help for civil engineering with surveying calculations, and work in data analysis and QA.">Suporte de TI, apoio à engenharia civil nos cálculos de topografia e passagens por análise de dados e QA.</p>
+      </li>
+      <li class="t-item" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Jan 2025 — Feb 2026">jan/2025 — fev/2026</span><span class="tg" data-en="Internship">Estágio</span></div>
+        <h3 data-en="Software engineering intern">Estagiário de engenharia de software</h3>
+        <div class="where" data-en="Camila Carvalho Engenharia · Brasília">Camila Carvalho Engenharia · Brasília</div>
+        <p data-en="Back-end development and REST APIs.">Desenvolvimento de back-end e APIs REST.</p>
+      </li>
+      <li class="t-item now" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Oct 2021 — present">out/2021 — hoje</span><span class="tg live" data-en="Current">Atual</span><span class="tg" data-en="Freelance">Freelance</span></div>
+        <h3 data-en="Developer">Desenvolvedor</h3>
+        <div class="where" data-en="Freelance · Brasília">Freelance · Brasília</div>
+        <p data-en="Software, desktop apps and web solutions in TypeScript, C, C++, C#, Java, JavaScript and Python. &lt;a href=&quot;https://github.com/xandoqa/Carro_em_dia&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;CarroEmDia&lt;/a&gt; · &lt;a href=&quot;https://github.com/xandoqa/Aplicativo-para-otimiza-o-de-sistemas&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;System optimizer&lt;/a&gt;">Software, aplicações desktop e soluções web em TypeScript, C, C++, C#, Java, JavaScript e Python. <a href="https://github.com/xandoqa/Carro_em_dia" target="_blank" rel="noopener">CarroEmDia</a> · <a href="https://github.com/xandoqa/Aplicativo-para-otimiza-o-de-sistemas" target="_blank" rel="noopener">Otimizador de sistemas</a></p>
+      </li>
+      <li class="t-item" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Feb 2021 — Sep 2021">fev/2021 — set/2021</span><span class="tg" data-en="Freelance">Freelance</span></div>
+        <h3 data-en="Animator">Animador</h3>
+        <div class="where" data-en="Copa Studio · remote">Copa Studio · remoto</div>
+        <p data-en="Animation work for the studio as a freelancer.">Animação para o estúdio, em regime freelance.</p>
+      </li>
+      <li class="t-item now" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Jan 2021 — present">jan/2021 — hoje</span><span class="tg live" data-en="Current">Atual</span><span class="tg" data-en="Freelance">Freelance</span></div>
+        <h3 data-en="Illustrator and 2D generalist">Ilustrador e generalista 2D</h3>
+        <div class="where" data-en="Freelance · remote">Freelance · remoto</div>
+        <p data-en="Concept art, digital illustration and 2D art for clients. &lt;a href=&quot;#galeria&quot;&gt;See the gallery&lt;/a&gt;">Concept art, ilustração digital e arte 2D para clientes. <a href="#galeria">Ver a galeria</a></p>
+      </li>
+      <li class="t-item now" tabindex="-1">
+        <div class="t-head"><span class="t-date" data-en="Mar 2016 — present">mar/2016 — hoje</span><span class="tg live" data-en="Current">Atual</span><span class="tg" data-en="Personal">Autoral</span></div>
+        <h3 data-en="Comic artist">Quadrinista</h3>
+        <div class="where" data-en="Independent">Autônomo</div>
+        <p data-en="Writing and art for &lt;em&gt;BlueBell: Fantastic Whale&lt;/em&gt;, a comic published on GlobalComix that started the game's universe. &lt;a href=&quot;https://globalcomix.com/read/56591e86-8f1a-4d8d-b304-b836187b0e36/28&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Read the comic&lt;/a&gt;">Roteiro e arte de <em>BlueBell: Fantastic Whale</em>, quadrinho publicado na GlobalComix que deu origem ao universo do jogo. <a href="https://globalcomix.com/read/56591e86-8f1a-4d8d-b304-b836187b0e36/28" target="_blank" rel="noopener">Ler o quadrinho</a></p>
+      </li>
     </ol>
+
+    <h3 class="edu-title" data-en="Education">Formação</h3>
+    <div class="edu">
+      <div class="panel card"><span class="tg" data-en="Completed">Concluída</span><h3 data-en="B.Sc. in Software Engineering">Bacharelado em Engenharia de Software</h3><div class="where">UCB · Universidade Católica de Brasília</div><p data-en="Software development from back end to front end, with team projects such as Livrin and CarroEmDia.">Desenvolvimento de software do back-end ao front-end, com projetos em equipe como Livrin e CarroEmDia.</p></div>
+      <div class="panel card"><span class="tg" data-en="Completed">Concluída</span><h3 data-en="Graphic Design">Design Gráfico</h3><div class="where" data-en="Where it all started">Onde tudo começou</div><p data-en="Visual identity, typography and layout, which I now bring to games and interfaces.">Identidade visual, tipografia e layout, que hoje levo para jogos e interfaces.</p></div>
+    </div>
   </div>
 </section>
 
@@ -259,6 +301,6 @@
   <form id="cmdForm" autocomplete="off"><label for="cmd">&gt;</label><input id="cmd" spellcheck="false" autocapitalize="off" aria-label="Comando do console" data-en-aria="Console command"></form>
 </div>
 
-<script src="script.js?v=2.7.4"></script>
+<script src="script.js?v=2.8.0"></script>
 </body>
 </html>
