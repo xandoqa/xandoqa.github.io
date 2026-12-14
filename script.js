@@ -255,4 +255,13 @@ addEventListener('keydown', e => {
 /* ========== Início ========== */
 applyLang();
 intro();
+// links diretos (ex.: .../#contato): rola de novo depois que a galeria e as fontes carregam
+function toHash(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (el) { el.scrollIntoView({ behavior: 'auto' }); mark(id); }
+}
+toHash();
+addEventListener('load', toHash, { once: true });
+if (document.fonts) document.fonts.ready.then(toHash);
 }
