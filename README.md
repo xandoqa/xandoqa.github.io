@@ -22,6 +22,14 @@ assets/bluebell/  capa, logo e sprite sheet do Joshua (5 quadros × frente/lado/
 assets/art/       ilustrações (versão cheia e -thumb)
 ```
 
+## Foto
+
+O início carrega a foto do perfil do GitHub (`github.com/xandoqa.png`). Se ela não carregar, usa `assets/foto.webp`. Trocou a foto do GitHub, o site acompanha.
+
+## Cache
+
+Ao mudar `style.css` ou `script.js`, aumente o `?v=` nos links do `index.html` para o navegador baixar a versão nova.
+
 ## Como editar
 
 - **Novo projeto**: copie um `<article class="panel level">` em `#projetos`.
