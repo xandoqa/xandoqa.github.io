@@ -288,9 +288,26 @@ addEventListener('keydown', e => {
   if (kpos === konami.length) { kpos = 0; whaleFly(); }
 });
 
+/* ========== whoami digitado no topo ========== */
+function typeWhoami(){
+  const el = $('#typed');
+  if (!el || reduced) return;
+  const word = 'whoami';
+  el.textContent = '';
+  el.classList.add('typing');
+  let i = 0;
+  const step = () => {
+    el.textContent = word.slice(0, ++i);
+    if (i < word.length) setTimeout(step, 90 + Math.random() * 70);
+    else setTimeout(() => el.classList.remove('typing'), 400);
+  };
+  setTimeout(step, $('#intro') ? 2500 : 350);
+}
+
 /* ========== Início ========== */
 applyLang();
 intro();
+typeWhoami();
 // links diretos (ex.: .../#contato): rola de novo depois que a galeria e as fontes carregam
 function toHash(){
   const id = decodeURIComponent(location.hash.slice(1));
