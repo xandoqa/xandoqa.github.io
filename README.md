@@ -10,6 +10,7 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 - **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia`…
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.
 - Código Konami chama a baleia. 🐋
+- **Responsivo e acessível**: testado de 320px (celular pequeno) a 3840px (4K), em pé e deitado; navegação por teclado, foco visível, textos alternativos, respeito a "reduzir movimento" e ao modo de alto contraste.
 
 ## Estrutura
 

@@ -21,7 +21,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0}
 h2{font-size:clamp(34px,5vw,50px)}
 h3{font-size:22px}
 p{margin:0 0 1em}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(clamp(16px,4vw,40px),env(safe-area-inset-left)) max(clamp(16px,4vw,40px),env(safe-area-inset-right))}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:100;font-weight:800}
 .skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -59,7 +59,7 @@ p{margin:0 0 1em}
 /* ===== Navegação ===== */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;flex:none}
 .brand svg{width:42px;height:28px}
 .nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:800;font-size:15px;color:var(--muted);border-radius:6px}
@@ -74,7 +74,22 @@ p{margin:0 0 1em}
   .nav ul.open{display:flex}
   .tools{margin-left:auto}
   .nav ul a{font-size:17px;padding:12px}
+  .nav ul{max-height:calc(100dvh - 64px);overflow-y:auto}
 }
+/* celulares bem estreitos (320px) */
+@media(max-width:380px){
+  .nav .wrap{gap:8px}
+  .brand{font-size:19px;gap:6px}
+  .brand svg{width:34px}
+  .tool{padding:0 8px}
+  .bubble{padding:14px 16px}
+  .btn{padding:10px 16px}
+}
+/* telas grandes (QHD, 4K com pouca escala): amplia tudo proporcionalmente */
+@media(min-width:2200px){html{zoom:1.25}}
+@media(min-width:3000px){html{zoom:1.6}}
+/* modo de alto contraste do sistema */
+@media(forced-colors:active){.panel,.btn,.chip,.bubble{border-color:CanvasText}.chip.main,.btn.primary,.steps .now{forced-color-adjust:none}}
 
 /* ===== Hero ===== */
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px)}
@@ -164,7 +179,7 @@ p{margin:0 0 1em}
 #lightbox{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.97);display:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px}
 #lightbox.open{display:grid}
 #lightbox figure{margin:0;display:grid;justify-items:center;gap:12px}
-#lightbox img{max-height:calc(100vh - 110px);width:auto;border:var(--line);border-radius:6px}
+#lightbox img{max-height:calc(100dvh - 110px);width:auto;border:var(--line);border-radius:6px}
 #lightbox figcaption{font-weight:800;text-align:center}
 #lightbox button{min-width:48px;min-height:48px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);font-size:22px;cursor:pointer}
 #lightbox .x{position:absolute;top:14px;right:14px}
@@ -185,8 +200,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 /* ===== Console ===== */
 #consoleBtn{position:fixed;right:16px;bottom:16px;z-index:60;min-height:46px;padding:0 14px;border:var(--line);border-radius:6px;background:var(--paper);font:800 15px var(--body);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+body.menu-open #consoleBtn{display:none}
 @media(max-width:600px){#consoleBtn{right:10px;bottom:10px;font-size:14px}}
-#console{position:fixed;right:16px;bottom:16px;z-index:70;width:min(460px,calc(100vw - 32px));height:min(360px,60vh);display:none;flex-direction:column;background:var(--paper);border:var(--line);border-radius:6px;box-shadow:var(--shadow)}
+#console{position:fixed;right:16px;bottom:16px;z-index:70;width:min(460px,calc(100vw - 32px));height:min(360px,60dvh);display:none;flex-direction:column;background:var(--paper);border:var(--line);border-radius:6px;box-shadow:var(--shadow)}
 #console.open{display:flex}
 #console header{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px 14px;border-bottom:var(--line);font-weight:800;font-size:15px}
 #console header button{min-width:40px;min-height:40px;background:none;border:0;font-size:22px;cursor:pointer}

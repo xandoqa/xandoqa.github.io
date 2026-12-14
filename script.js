@@ -39,14 +39,22 @@ const menu = $('#menu'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', open);
+  document.body.classList.toggle('menu-open', open);
 });
-menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { menu.classList.remove('open'); document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', false); menuBtn.focus(); } });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', false); } });
 // Sublinhado do menu acompanha a seção visível (calculado pela rolagem)
 const navLinks = $$('#menu a');
 const secs = $$('main > header, main > section');
 const nav = $('.nav');
 let locked = null, lockTimer;
-function mark(id){ navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }
+function mark(id){
+  navLinks.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('on', on);
+    on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+  });
+}
 function currentSection(){
   const doc = document.documentElement;
   if (scrollY + innerHeight >= doc.scrollHeight - 4) return secs[secs.length - 1].id; // fim da página
@@ -145,6 +153,11 @@ lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLb();
+  if (e.key === 'Tab') {
+    const f = $$('button', lb), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   if (e.key === 'ArrowLeft') openLb(cur - 1);
   if (e.key === 'ArrowRight') openLb(cur + 1);
 });
