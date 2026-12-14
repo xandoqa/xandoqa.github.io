@@ -31,6 +31,14 @@ function applyLang(){
   b.textContent = lang === 'en' ? 'PT' : 'EN';
   b.setAttribute('aria-label', lang === 'en' ? 'Mudar para português' : 'Switch to English');
   renderGallery();
+  markNewTab();
+}
+// avisa leitores de tela quando o link abre em outra aba
+function markNewTab(){
+  for (const a of $$('a[target=_blank]')) {
+    a.querySelector('.sr-only')?.remove();
+    a.insertAdjacentHTML('beforeend', `<span class="sr-only"> ${t('(abre em nova aba)', '(opens in a new tab)')}</span>`);
+  }
 }
 $('#langBtn').addEventListener('click', () => { lang = lang === 'en' ? 'pt' : 'en'; store.set('lang', lang); applyLang(); });
 
@@ -259,6 +267,7 @@ function whaleFly(dir){
   const W = innerWidth, H = innerHeight, size = Math.min(220, W * .45), m = size + 40;
   const wrap = document.createElement('div');
   wrap.className = 'flyby';
+  wrap.setAttribute('aria-hidden', 'true');
   wrap.style.width = size + 'px';
   wrap.innerHTML = `<div class="orient" style="transform:${FLY[dir].orient}"><svg viewBox="0 0 200 130"><use href="#whale"/></svg></div>`;
   document.body.appendChild(wrap);
