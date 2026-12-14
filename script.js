@@ -209,7 +209,7 @@ lang pt|en    switch language
 whale         call the whale
 clear         clear the console
 exit          close the console`)); },
-  sobre(){ print(t('Alexandre Rodrigues Costa: game dev, concept artist e\nengenheiro de software em Brasília.', 'Alexandre Rodrigues Costa: game dev, concept artist and\nsoftware engineer in Brasília.')); },
+  sobre(){ print(t('Alexandre Rodrigues Costa · Brasília\nEngenheiro de software full-stack (TypeScript, Python, Java)\nDesenvolvedor de jogos em Godot/C#\nDesigner gráfico e concept artist\nDados: Pandas, SQL, Power BI', 'Alexandre Rodrigues Costa · Brasília\nFull-stack software engineer (TypeScript, Python, Java)\nGame developer in Godot/C#\nGraphic designer & concept artist\nData: Pandas, SQL, Power BI')); },
   bluebell(){ print(t('BlueBell – Between the Two Worlds: Godot + C#,\nem pré-produção. Abrindo a seção…', 'BlueBell – Between the Two Worlds: Godot + C#,\nin pre-production. Opening the section…')); go('jogos'); },
   skills(){ print('Godot · C# · GDScript · C++ · Blender · Krita\nPhotoshop · TypeScript · Python · Java · React'); },
   contato(){ print(`email    ${MAIL}\ngithub   github.com/xandoqa\nlinkedin in/alexandre-rodrigues-665a07273\nartstat. artstation.com/xande_rodrigui`); },

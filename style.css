@@ -96,7 +96,10 @@ p{margin:0 0 1em}
 .status{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:20px}
 .status i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
 .hero h1{max-width:14ch;font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.01em}
-.hero .role{font-size:clamp(19px,2vw,22px);font-weight:800;margin:16px 0 26px}
+.hero .role{list-style:none;padding:0;margin:20px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px 28px;font-size:clamp(17px,1.8vw,20px);font-weight:800}
+.hero .role li{border-left:3px solid var(--ink);padding-left:12px;line-height:1.3}
+.hero .role span{display:block;font-weight:600;color:var(--muted);font-size:.8em;margin-top:2px}
+@media(max-width:600px){.hero .role{grid-template-columns:minmax(0,1fr)}}
 .bubble{position:relative;border:var(--line);border-radius:22px;padding:18px 22px;max-width:56ch;color:var(--muted);background:var(--paper)}
 .bubble p{margin:0}
 .bubble::after,.bubble::before{content:"";position:absolute;left:44px;bottom:-22px;border:12px solid transparent;border-top:12px solid var(--ink);border-left-width:0;border-right-width:18px}
