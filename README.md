@@ -7,9 +7,8 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 - Visual de **quadrinho minimalista**: papel branco, traço preto, painéis e balão de fala.
 - **Abertura curta** na primeira visita da sessão (pode ser pulada).
 - **Habilidades**, **trajetória** (linha do tempo com datas, navegável com ↑ ↓), **jogo em destaque** (BlueBell), **projetos**, **galeria** com lightbox e **contato**.
-- **Console** (`~` ou botão no canto): `help`, `sobre`, `ir <seção>`, `bluebell`, `lang en`, `baleia` (ou `baleia direita|esquerda|cima|baixo`)…
 - **PT / EN**: textos em inglês ficam no atributo `data-en` de cada elemento.
-- Código Konami chama a baleia. 🐋
+- Código Konami (↑↑↓↓←→←→BA) chama a baleia, que voa numa direção sorteada. 🐋
 - **Responsivo e acessível**: testado de 320px (celular pequeno) a 3840px (4K), em pé e deitado; navegação por teclado, foco visível, textos alternativos, respeito a "reduzir movimento" e ao modo de alto contraste.
 
 ## Estrutura
@@ -17,7 +16,7 @@ Site estático (HTML, CSS e JavaScript puros, sem build):
 ```
 index.html        conteúdo (PT no HTML, EN em data-en)
 style.css         visual
-script.js         idioma, sprites, galeria, console
+script.js         idioma, linha do tempo, sprites, galeria
 assets/bluebell/  capa, logo e sprite sheet do Joshua (5 quadros × frente/lado/costas)
 assets/art/       ilustrações (versão cheia e -thumb)
 ```

@@ -196,76 +196,7 @@ $('#copyMail').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = t('Copiar', 'Copy'); }, 2000);
 });
 
-/* ========== Console ========== */
-const con = $('#console'), log = $('#log'), cmd = $('#cmd'), conBtn = $('#consoleBtn');
-const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
-function print(text, cls){ const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; }
-function openCon(){
-  con.classList.add('open'); conBtn.style.display = 'none'; conBtn.setAttribute('aria-expanded', true);
-  if (!log.children.length) print(t('Bem-vindo! Digite "help" para ver os comandos.', 'Welcome! Type "help" to see the commands.'), 'ok');
-  cmd.focus();
-}
-function closeCon(){ con.classList.remove('open'); conBtn.style.display = ''; conBtn.setAttribute('aria-expanded', false); conBtn.focus(); }
-conBtn.addEventListener('click', openCon);
-$('#consoleX').addEventListener('click', closeCon);
-const sections = { inicio:'inicio', home:'inicio', habilidades:'habilidades', skills:'habilidades', trajetoria:'trajetoria', journey:'trajetoria', jogos:'jogos', games:'jogos', bluebell:'jogos', projetos:'projetos', projects:'projetos', galeria:'galeria', gallery:'galeria', contato:'contato', contact:'contato' };
-const go = id => document.getElementById(id).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-const commands = {
-  help(){ print(t(
-`help          lista de comandos
-sobre         quem sou eu
-ir <seção>    inicio, habilidades, trajetoria,
-              jogos, projetos, galeria, contato
-bluebell      o jogo em desenvolvimento
-skills        principais ferramentas
-contato       meus contatos
-lang pt|en    muda o idioma
-baleia [dir]  chama a baleia (esquerda, direita,
-              cima, baixo ou aleatória)
-clear         limpa o console
-exit          fecha o console`,
-`help          list commands
-about         who I am
-goto <sect.>  home, skills, journey, games,
-              projects, gallery, contact
-bluebell      the game in development
-skills        main tools
-contact       my contacts
-lang pt|en    switch language
-whale [dir]   call the whale (left, right,
-              up, down or random)
-clear         clear the console
-exit          close the console`)); },
-  sobre(){ print(t('Alexandre Rodrigues Costa · Brasília\nEngenheiro de software full-stack (TypeScript, Python, Java)\nDesenvolvedor de jogos em Godot/C#\nDesigner gráfico e concept artist\nDados: Pandas, SQL, Power BI', 'Alexandre Rodrigues Costa · Brasília\nFull-stack software engineer (TypeScript, Python, Java)\nGame developer in Godot/C#\nGraphic designer & concept artist\nData: Pandas, SQL, Power BI')); },
-  bluebell(){ print(t('BlueBell – Between the Two Worlds: Godot + C#,\nem pré-produção. Abrindo a seção…', 'BlueBell – Between the Two Worlds: Godot + C#,\nin pre-production. Opening the section…')); go('jogos'); },
-  skills(){ print('Godot · C# · GDScript · C++ · Blender · Krita\nPhotoshop · TypeScript · Python · Java · React'); },
-  contato(){ print(`email    ${MAIL}\ngithub   github.com/xandoqa\nlinkedin in/alexandre-rodrigues-665a07273\nartstat. artstation.com/xande_rodrigui`); },
-  ir(arg){ const id = sections[(arg || '').toLowerCase()]; if (id) { print(t('Indo para ', 'Going to ') + id + '…', 'ok'); go(id); } else print(t('Seção desconhecida. Tente: ir jogos', 'Unknown section. Try: goto games')); },
-  lang(arg){ if (arg === 'pt' || arg === 'en') { lang = arg; store.set('lang', lang); applyLang(); print(t('Idioma: português', 'Language: English'), 'ok'); } else print('lang pt | lang en'); },
-  baleia(arg){
-    const d = whaleFly((arg || '').toLowerCase());
-    print(t(`Lá vai ela para ${d === 'cima' ? 'cima' : d === 'baixo' ? 'baixo' : 'a ' + d}!`, `There she goes, ${FLY[d].en}!`), 'ok');
-  },
-  clear(){ log.innerHTML = ''; },
-  exit(){ closeCon(); },
-  sudo(arg){ if (/contrat|hire/i.test(arg || '')) { print(t('Permissão concedida. Abrindo contato…', 'Permission granted. Opening contact…'), 'ok'); go('contato'); } else print(t('sudo: permissão negada', 'sudo: permission denied')); }
-};
-Object.assign(commands, { about: commands.sobre, contact: commands.contato, goto: commands.ir, whale: commands.baleia, cls: commands.clear });
-$('#cmdForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const raw = cmd.value.trim(); cmd.value = '';
-  if (!raw) return;
-  print('> ' + raw, 'me');
-  const [name, ...rest] = raw.split(/\s+/);
-  const fn = commands[name.toLowerCase()];
-  fn ? fn(rest.join(' ')) : print(t(`Comando não encontrado: ${name}. Digite help.`, `Command not found: ${name}. Type help.`));
-});
-addEventListener('keydown', e => {
-  if ((e.key === '~' || e.key === '`') && !typing() && !$('#intro')) { e.preventDefault(); con.classList.contains('open') ? closeCon() : openCon(); }
-  else if (e.key === 'Escape' && con.classList.contains('open')) closeCon();
-});
-
-/* ========== Baleia voadora (console ou código Konami) ========== */
+/* ========== Baleia voadora (código Konami: ↑↑↓↓←→←→BA) ========== */
 // O desenho da baleia olha para a ESQUERDA (cabeça em x menor).
 // Para cada direção, a orientação gira/espelha o desenho para a cabeça apontar para onde ela vai.
 const FLY = {
